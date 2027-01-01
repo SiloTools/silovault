@@ -1,26 +1,33 @@
-# SiloVault — Local AI Chat Organizer & Exporter
+# SiloVault — AI Chat Organizer & Exporter (v1.5.0)
 
-Organize **ChatGPT**, **Claude**, and **Gemini** conversations into folders, bookmark important prompts, and export full long threads cleanly to **Markdown (.md)**, **HTML**, **CSV/Excel**, or **PDF** — 100% locally inside your browser.
+Organize, bookmark, folder, and cleanly export your **ChatGPT**, **Claude**, and **Gemini** conversations — **100% locally in your browser** with zero cloud uploads and zero tracking.
 
-- **Chrome Web Store (Free):** https://chromewebstore.google.com/detail/ibfofibglhdeahipmglcjdapkhdnpcgc
-- **Microsoft Edge Add-ons (Free):** https://microsoftedge.microsoft.com/addons/detail/gpjmopdabldbmmmlndleflpmkgggpllk
-- **Firefox Add-ons (Free):** https://addons.mozilla.org/en-US/firefox/addon/silovault/
-- **Other Browsers:** Opera Add-ons is currently in review
-- **Website & Hub:** https://silotools.github.io/
-- **Website & FAQ:** https://silovault.netlify.app/
-- **Support / Pro:** https://silotools.gumroad.com/l/vsgopo
+## Features
+- **Conversation Navigator:** Lists every prompt in long threads with instant search and jump-to-message scrolling.
+- **Bookmarks & Local Folders:** Star important answers and group chats across ChatGPT, Claude, and Gemini inside `storage.local`.
+- **Clean Multi-Format Export (Free + Pro):**
+  - **Free (unchanged):** Unlimited Markdown (`.md`) download & copy, Navigator, Bookmarks, 25 saved chats, 15 prompts, 2 custom folders, 8 languages, Dark/Light theme, `Alt+S`.
+  - **Pro (`$4.99` one-time):**
+    - **Obsidian Vault (`.zip`):** Single-chat or bulk folder export with YAML frontmatter, tags, `README.md` index, bookmarks highlights, cached local transcripts, and `_Prompts/Prompt-Library.md`.
+    - **Optional Local Canvas Image Embed:** Capture already-loaded same-origin/CORS-safe images offline via `<canvas>` (zero external fetches; cross-origin tainted images skipped safely) into Obsidian `assets/` and PDF print view *(Microsoft Word `.doc` omits base64 images to avoid red-X boxes)*.
+    - Clean printable **PDF**, **Word (`.doc`)**, **Excel CSV** (including AI table extraction), custom message selection, unlimited folders/chats/prompts, and JSON backup/restore.
+- **Hardened Security:**
+  - Bundled **DOMPurify 3.5.2** with strict allowlist (`<img>` stays forbidden in untrusted HTML).
+  - Zero `innerHTML =` assignments across all extension scripts (strict DOM API rendering).
+  - Pure-JS zero-dependency ZIP builder (`src/zip.js`) with path-traversal sanitization and UTF-8 filename support.
+  - Strict offline Blob print CSP (`default-src 'none'; style-src 'unsafe-inline'; img-src data:;`).
+- **8-Language UI:** English, German, Spanish, French, Italian, Turkish, Russian, and Simplified Chinese (`en`, `de`, `es`, `fr`, `it`, `tr`, `ru`, `zh_CN`).
+- **100% Local & Private:** Your chats stay strictly on your device. Only optional Pro license checks contact `api.gumroad.com`.
 
-## Highlights
-- Scroll-and-capture extraction for long virtualized conversations on ChatGPT, Claude & Gemini
-- Obsidian-ready Markdown export preserving code blocks, language tags, lists, and tables
-- Local folders and prompt bookmarks stored only in `chrome.storage.local`
-- Zero backend database, zero cloud sync, zero tracking
+## Availability
+- **Chrome Web Store:** [Install on Chrome](https://chromewebstore.google.com/detail/ibfofibglhdeahipmglcjdapkhdnpcgc)
+- **Microsoft Edge Add-ons:** [Install on Edge](https://microsoftedge.microsoft.com/addons/detail/gpjmopdabldbmmmlndleflpmkgggpllk)
+- **Firefox Add-ons:** [Install on Firefox](https://addons.mozilla.org/en-US/firefox/addon/silovault/)
+- **Opera Add-ons:** In review
 
-## How Exports Work Under the Hood
-- **Very long threads:** 2-phase local auto-scroll collector (scrolls up first to trigger lazy-loaded history on Gemini/ChatGPT, then sweeps top-to-bottom and deduplicates virtualized turns in chronological order).
-- **Code blocks & formatting:** Preserved, not flattened to plain text. PDF exports render `<pre><code>` in dark monospace boxes with line wrapping (`pre-wrap` / `word-break`) alongside tables, lists, headings, and blockquotes (clean monochrome monospace under our strict DOMPurify allowlist). Markdown exports preserve fenced language tags (e.g., ```` ```python ````).
-- **Images & strict offline CSP:** `<img>` tags are intentionally stripped by the local-only DOMPurify + CSP print sandbox (`default-src 'none'`) so exports never trigger external network requests, tracking pixels, or break on expired signed URLs.
-
-## SiloTools Studio
-- YouTube: [@SiloTools](https://www.youtube.com/@SiloTools)
-- Instagram: [@silotools](https://www.instagram.com/silotools/)
+## Links
+- Website & Guides: https://silotools.github.io/
+- Pro License & Support: https://silotools.gumroad.com/l/vsgopo
+- Issue Tracker: https://github.com/SiloTools/silovault/issues
+- YouTube: https://www.youtube.com/@SiloTools
+- Instagram: https://www.instagram.com/silotools/
